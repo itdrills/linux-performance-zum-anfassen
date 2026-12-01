@@ -1,0 +1,9 @@
+[Unit]
+Description=Rechner (Tag 15)
+
+[Service]
+ExecStart=/usr/bin/python3 /home/ubuntu/tag15/rechner.py
+User=ubuntu
+
+[Install]
+WantedBy=multi-user.target

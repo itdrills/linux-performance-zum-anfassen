@@ -1,0 +1,15 @@
+// Latenz jeder Blockanfrage als Histogramm, getrennt nach Gerät (über stabile Tracepoints)
+tracepoint:block:block_rq_issue
+{
+    @start[args.dev, args.sector] = nsecs;
+}
+
+tracepoint:block:block_rq_complete
+/@start[args.dev, args.sector]/
+{
+    @us[args.dev >> 20, args.dev & 0xfffff] = hist((nsecs - @start[args.dev, args.sector]) / 1000);
+    @kb[args.dev >> 20, args.dev & 0xfffff] = sum(args.nr_sector / 2);
+    delete(@start[args.dev, args.sector]);
+}
+
+END { clear(@start); }

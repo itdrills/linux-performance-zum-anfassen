@@ -1,0 +1,7 @@
+[Unit]
+Description=Nachtlauf – Preisberechnung für morgen (Tag 16)
+
+[Service]
+ExecStart=/usr/bin/stress-ng --cpu 4 --cpu-method matrixprod
+# damit der Nachtlauf bis morgens fertig ist
+CPUWeight=900

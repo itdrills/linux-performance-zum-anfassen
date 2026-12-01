@@ -1,0 +1,9 @@
+[Unit]
+Description=Laden – Bestelldienst (Tag 16)
+
+[Service]
+ExecStart=/usr/bin/python3 /home/ubuntu/tag16/laden.py
+User=ubuntu
+
+[Install]
+WantedBy=multi-user.target

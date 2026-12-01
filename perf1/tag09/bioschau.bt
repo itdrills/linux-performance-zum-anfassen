@@ -1,0 +1,19 @@
+// Jede Blockanfrage mit Prozess, Gerät, Art, Größe und Latenz (über stabile Tracepoints)
+tracepoint:block:block_rq_issue
+{
+    @start[args.dev, args.sector] = nsecs;
+    @wer[args.dev, args.sector] = comm;
+}
+
+tracepoint:block:block_rq_complete
+/@start[args.dev, args.sector]/
+{
+    $us = (nsecs - @start[args.dev, args.sector]) / 1000;
+    printf("%-16s %3d:%-3d %-4s %8d %7d %8d\n",
+        @wer[args.dev, args.sector], args.dev >> 20, args.dev & 0xfffff,
+        args.rwbs, args.sector, args.nr_sector * 512, $us);
+    delete(@start[args.dev, args.sector]);
+    delete(@wer[args.dev, args.sector]);
+}
+
+END { clear(@start); clear(@wer); }
